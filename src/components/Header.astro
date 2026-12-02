@@ -1,0 +1,30 @@
+---
+const menu = [
+  {label:'Realtors', href:'/realtor-referral-program/'},
+  {label:'Brokers', href:'/broker-disclosure/'},
+  {label:'Staff', href:'/staff/'},
+  {label:'Properties', href:'/properties-search-all/'},
+  {label:'Maintenance', href:'https://app.latchel.com/'},
+];
+const sections = [
+  {label:'Properties', links:[['Search All','/properties-search-all/'],['Apartments','/properties-apartments/'],['Andrews','/properties-andrews/'],['Midterm Rentals','/midterm-rentals/']]},
+  {label:'Owners', links:[['CBRPM Bio','/cbrpm-bio/'],['Fees – SFR','/fees-sfr/'],['Management Quote','/management-quote/'],['Owner Services','/owner-info/']]},
+  {label:'Tenants', links:[['Prospective Tenants','/prospective-tenants/'],['Tenant Forms','/tenant-forms/'],['Maintenance Requests','https://app.latchel.com/']]},
+  {label:'Resources', links:[['Blog Posts','/blog-posts/'],['Video Library','/video-library/'],['Owner Forms','/owner-forms/']]},
+  {label:'Contact', links:[['Contact Form','/contact/']]}
+];
+---
+<header class="site-header">
+  <div class="utility-bar"><div class="header-width utility-inner">
+    <a href="https://coldwellrickcanup.appfolio.com/oportal/users/log_in">Owner Portal</a>
+    <a href="https://coldwellrickcanup.appfolio.com/connect/users/sign_in">Resident Online Portal</a>
+  </div></div>
+  <div class="main-bar"><div class="header-width nav-inner">
+    <a class="brand" href="/" aria-label="Coldwell Banker home"><img src="https://cblubbockleasing.com/wp-content/uploads/2022/10/Lubbock-Property-Management-Coldwell-300x80.png" alt="Coldwell Banker Trusted Advisors" width="300" height="80" /></a>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      {menu.map(x=><a href={x.href}>{x.label}</a>)}
+      <details class="mega"><summary>Menu <span aria-hidden="true">⌄</span></summary><div class="mega-panel">{sections.map(s=><div><strong>{s.label}</strong>{s.links.map(link=><a href={link[1]}>{link[0]}</a>)}</div>)}</div></details>
+    </nav>
+    <details class="mobile-nav"><summary>Menu ☰</summary><nav aria-label="Mobile navigation">{menu.map(x=><a href={x.href}>{x.label}</a>)}{sections.map(s=><details><summary>{s.label}</summary>{s.links.map(link=><a href={link[1]}>{link[0]}</a>)}</details>)}</nav></details>
+  </div></div>
+</header>

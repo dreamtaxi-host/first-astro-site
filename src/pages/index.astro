@@ -1,11 +1,25 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import BaseLayout from '../layouts/BaseLayout.astro';
+const base = 'https://cblubbockleasing.com/wp-content/uploads/2022/10/';
+const cards = [
+ {title:'Search Properties',href:'/properties-search-all/',image:'/images/rental-interior.webp'},
+ {title:'Owner Services',href:'/owner-info/',image:'/images/property-interior.webp'},
+ {title:'Prospective Tenants',href:'/prospective-tenants/',image:'CB-Home-Prospective-Tenant-576x1024.jpg'},
+ {title:'Tenant Resources',href:'/tenant-forms/',image:'CB-Home-Tenant-Resources-576x1024.jpg'}
+];
 ---
-
-<Layout>
-	<Welcome />
-</Layout>
+<BaseLayout title="Coldwell Banker Residential Property Management – Lubbock's Premiere Property Management Company">
+  <section class="hero" aria-labelledby="homepage-title"><div class="hero-overlay"><div class="hero-content">
+    <h1 id="homepage-title">YOUR PROPERTY.<br />OUR PRIORITY.</h1>
+    <p class="hero-subtitle">PROVIDING QUALITY RESIDENTIAL PROPERTY MANAGEMENT SERVICES &amp; RENTALS FOR OVER 20 YEARS.</p>
+    <div class="hero-actions"><a class="original-button" href="/management-quote/">MANAGE MY PROPERTY</a><a class="original-button" href="/properties-search-all/">FIND A RENTAL</a></div>
+    <a class="tracker-button" href="https://canva.link/a2dzz1gzwqyy5ao">2026 MARKET TRACKER</a>
+  </div></div></section>
+  <section class="section container"><div class="section-title"><p class="eyebrow blue">WELCOME</p><h2>Property Management &amp; Rental Resources</h2><p>Explore the resources and services most relevant to you.</p></div><div class="card-grid">{cards.map(card=><a class="picture-card" href={card.href}><img loading="lazy" src={card.image.startsWith('/') ? card.image : base+card.image} alt={card.title}/><span>{card.title}<b aria-hidden="true"> ↗</b></span></a>)}</div></section>
+  <section class="section grey"><div class="container center"><p class="eyebrow blue">WHY CHOOSE US</p><h2>Stress Free Property Management</h2><p class="lead">Specializing in Houses, Duplexes, Quadruplexes, and Small Apartments</p><div class="stats"><div><strong>90%</strong><span>Occupancy Rate</span></div><div><strong>7 Days</strong><span>Turnaround to Have Ready to Lease</span></div><div><strong>&lt; 30 Days</strong><span>To Lease</span></div></div></div></section>
+  <section class="section container two-col"><div><p class="eyebrow blue">OUR APPROACH</p><h2>How many hats do you wear as an investment property owner?</h2><p>Call today to simplify your life with our <strong>7 Success Steps</strong> to a more profitable and stress-free investment property portfolio.</p><a class="btn btn-primary" href="/management-quote/">Get a Management Quote</a></div><img class="feature-image" loading="lazy" src='/images/property-interior.webp' alt="Bright residential kitchen and living area"/></section>
+  <section class="section blue-panel"><div class="container center"><p class="eyebrow">REVENUE GROWTH</p><h2>We Keep Your Investment Rental Property Revenues Growing by...</h2><div class="benefits"><div>Keeping Competitive Market Rents</div><div>Keeping Cashflow Strong through Easy Payment Options</div><div>Reducing Expenses</div><div>Adding Value to your Property</div></div></div></section>
+  <section class="section container center"><p class="eyebrow blue">THE TALK AROUND TOWN</p><h2>What Our Clients Say</h2><blockquote>“Absolutely great to work with. They made the process of leasing a house seamless. They went over and above to be helpful.”</blockquote><p class="quote-name">— Wes Thompson</p><div class="actions centered"><a class="btn btn-primary" href="/testimonies/">Tenant Testimonials</a><a class="btn btn-secondary" href="/owner-testimonies/">Owner Testimonials</a></div></section>
+  <section class="section grey"><div class="container center"><p class="eyebrow blue">RESOURCES</p><h2>Useful Videos</h2><p>Watch property management resources and videos from our team.</p><a class="btn btn-primary" href="/video-library/">View Video Library</a><p class="market-link"><a href="https://canva.link/a2dzz1gzwqyy5ao">2026 Market Tracker ↗</a></p></div></section>
+  <section class="section cta"><div class="container center"><h2>Talk to Us About Your Property Needs</h2><p>Still uncertain about property management? Give us a call to see if we can help.</p><a class="phone" href="tel:18067843271">806-784-3271</a><div class="actions centered"><a class="btn btn-light" href="/contact/">Contact Us</a><a class="btn btn-outline" href="/management-quote/">Management Quote</a></div></div></section>
+</BaseLayout>
