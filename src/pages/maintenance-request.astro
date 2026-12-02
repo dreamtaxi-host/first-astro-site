@@ -1,0 +1,12 @@
+---
+import InteriorLayout from '../components/InteriorLayout.astro';
+const maintenanceUrl='https://go.latchel.com/cb-lubbock-leasing/maintenance-request';
+---
+<InteriorLayout title="Maintenance Requests">
+<section class="cb-page-hero alt"><h1>MAINTENANCE REQUESTS</h1></section>
+<section class="cb-section"><div class="cb-inner cb-text"><h2 class="cb-title">REQUEST MAINTENANCE</h2>
+<p>Maintenance requests are managed through the existing Latchel service. To submit a request, use the link below.</p>
+<p><a class="cb-button" href={maintenanceUrl} target="_blank" rel="noopener noreferrer">Open Maintenance Request Form ↗</a></p>
+<p class="cb-note">This test site does not collect or submit maintenance requests. The button goes to the external Latchel page you provided. Please test that destination before sharing the site for operational use.</p>
+</div></section>
+</InteriorLayout>

@@ -1,0 +1,6 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/interior.css';
+const {title,description} = Astro.props;
+---
+<BaseLayout title={`${title} – Coldwell Banker Residential Property Management`} description={description||`Coldwell Banker Residential Property Management: ${title}.`}><div class="cb-page"><slot /></div></BaseLayout>
