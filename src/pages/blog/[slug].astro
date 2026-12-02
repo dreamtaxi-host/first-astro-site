@@ -1,0 +1,63 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts, formatDate, categorySlug } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1], all: posts } }));
+}
+const { post, newer, older, all } = Astro.props;
+const { Content } = await render(post);
+const { title, description, pubDate, updatedDate, categories, image } = post.data;
+const related = all.filter((p) => p.id !== post.id && p.data.categories.some((c) => categories.includes(c))).slice(0, 3);
+---
+<BaseLayout title={title} description={description} image={image} type="article">
+  <article>
+    <header class="post-hero">
+      <div class="narrow">
+        <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Blog</a>{categories[0] && <> / <a href={`/blog/category/${categorySlug(categories[0])}/`}>{categories[0]}</a></>}</p>
+        <h1>{title}</h1>
+        <p class="meta">
+          <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+          {updatedDate && updatedDate > pubDate && <span> · Updated {formatDate(updatedDate)}</span>}
+        </p>
+      </div>
+    </header>
+    {image && <div class="narrow feature"><img src={image} alt="" /></div>}
+    <div class="narrow section-tight">
+      <div class="post-body prose"><Content /></div>
+    </div>
+  </article>
+
+  <nav class="narrow pager" aria-label="More posts">
+    {older ? <a href={`/blog/${older.id}/`}><span>← Older</span>{older.data.title}</a> : <span></span>}
+    {newer && <a class="next" href={`/blog/${newer.id}/`}><span>Newer →</span>{newer.data.title}</a>}
+  </nav>
+
+  {related.length > 0 && (
+    <section class="section bg-paper">
+      <div class="container">
+        <div class="section-head"><p class="eyebrow">Keep reading</p><h2>Related Posts</h2></div>
+        <div class="grid-3">{related.map((p) => <PostCard post={p} />)}</div>
+      </div>
+    </section>
+  )}
+  <CtaBand />
+</BaseLayout>
+
+<style>
+  .post-hero { background: var(--color-navy-800); color: #fff; padding-block: clamp(3rem, 7vw, 4.5rem) clamp(4rem, 9vw, 6rem); }
+  .post-hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); }
+  .meta { color: #a9c1db; margin-top: 1rem; }
+  .feature { margin-top: clamp(-4rem, -6vw, -2.5rem); }
+  .feature img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-bottom: 3rem; }
+  .pager a { display: block; padding: 1rem 1.25rem; border: 1px solid var(--color-line); border-radius: 12px; text-decoration: none; font-weight: 600; color: var(--color-navy-800); }
+  .pager a:hover { border-color: var(--color-blue-500); }
+  .pager span { display: block; font-size: .8rem; font-weight: 700; color: var(--color-blue-600); text-transform: uppercase; letter-spacing: .08em; }
+  .pager .next { text-align: right; }
+  @media (max-width: 600px) { .pager { grid-template-columns: 1fr; } }
+</style>

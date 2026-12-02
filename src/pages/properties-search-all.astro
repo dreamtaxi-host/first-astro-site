@@ -1,11 +1,14 @@
 ---
-import InteriorLayout from '../components/InteriorLayout.astro';
-const rentalUrl='https://rentengine.io/c/coldwellbankerresidentialpropertymanagement?desktopViewStartAs=grid&mobileViewStartAs=grid&sortBy=price&paginate=false&defaultSortDirection=desc&utm_source=All_Available_Properties';
+import PageLayout from '../layouts/PageLayout.astro';
+import RentalSearch from '../components/RentalSearch.astro';
+import { site } from '../data/site';
 ---
-<InteriorLayout title="Properties – Search All">
- <section class="cb-section compact"><div class="cb-inner"><h1 class="cb-title">PROPERTIES – SEARCH ALL</h1><p>Search available rental homes and properties.</p>
- <div class="cb-embed"><iframe title="Available rental properties — RentEngine" src={rentalUrl} loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
- <p class="cb-note">Listings are provided by the existing RentEngine service. If the embedded search is blocked by the provider, use the link below to open it directly.</p>
- <a class="cb-button" href={rentalUrl} target="_blank" rel="noopener noreferrer">Open rental property search ↗</a>
- </div></section>
-</InteriorLayout>
+<PageLayout
+  title="Available Rentals"
+  eyebrow="Properties"
+  intro="Homes, duplexes and apartments for lease in Lubbock and the surrounding area, listed from highest to lowest rent."
+  section={{ label: 'Properties' }}
+  cta={false}
+>
+  <RentalSearch src={site.links.rentalSearch} title="Available rental properties" />
+</PageLayout>

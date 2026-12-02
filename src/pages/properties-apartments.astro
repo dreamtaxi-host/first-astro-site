@@ -1,0 +1,14 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import RentalSearch from '../components/RentalSearch.astro';
+const src = 'https://rentengine.io/c/coldwellbankerresidentialpropertymanagement?desktopViewStartAs=grid&mobileViewStartAs=grid&sortBy=price&defaultSortDirection=desc&multifamilyPropertyIds=d8db979f-d572-4b99-9478-4acd03240714%2C9305f951-d954-4a4e-a6ab-57796bbd737b%2C911164cd-b40e-45b3-b7f0-429d3288be18%2Cb479e506-f76a-4bc8-a24b-28fd9b867940&utm_source=All_Available_Properties';
+---
+<PageLayout
+  title="Apartments for Lease"
+  eyebrow="Properties"
+  intro="Available units in the apartment communities we manage. Already know the one you want? Click Apply on the listing."
+  section={{ label: 'Properties', href: '/properties-search-all/' }}
+  cta={false}
+>
+  <RentalSearch src={src} title="Available apartments" />
+</PageLayout>

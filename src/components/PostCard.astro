@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/blog';
+interface Props { post: CollectionEntry<'blog'> }
+const { post } = Astro.props;
+const { title, description, pubDate, categories, image } = post.data;
+---
+<a class="post-card" href={`/blog/${post.id}/`}>
+  <div class="thumb">
+    {image ? <img src={image} alt="" loading="lazy" /> : <span class="thumb-fallback">{categories[0] ?? 'Blog'}</span>}
+  </div>
+  <div class="body">
+    <p class="meta">{categories[0] && <span>{categories[0]}</span>}<time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time></p>
+    <h3>{title}</h3>
+    {description && <p class="excerpt">{description}</p>}
+  </div>
+</a>
+
+<style>
+  .post-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--color-line); border-radius: var(--radius); overflow: hidden; text-decoration: none; box-shadow: var(--shadow); transition: transform .15s, border-color .15s; }
+  .post-card:hover { transform: translateY(-3px); border-color: var(--color-blue-500); }
+  .thumb { aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--color-navy-800), var(--color-blue-600)); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .thumb-fallback { display: grid; place-items: center; height: 100%; color: #fff; font-family: var(--font-display); font-size: 1.6rem; letter-spacing: .05em; text-transform: uppercase; opacity: .9; }
+  .body { padding: 1.25rem 1.4rem 1.5rem; }
+  .meta { display: flex; gap: .75rem; font-size: .82rem; color: var(--color-muted); margin-bottom: .5rem; }
+  .meta span { color: var(--color-blue-600); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+  h3 { font-size: 1.15rem; }
+  .excerpt { color: var(--color-muted); font-size: .95rem; margin-top: .5rem; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+</style>

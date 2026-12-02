@@ -1,19 +1,51 @@
 ---
-import InteriorLayout from '../components/InteriorLayout.astro';
+import PageLayout from '../layouts/PageLayout.astro';
 ---
-<InteriorLayout title="Realtor Referral Program">
- <section class="cb-page-hero"><h1>REALTOR REFERRAL PROGRAM</h1></section>
- <section class="cb-section"><div class="cb-inner cb-text">
-  <h2 class="cb-title">REALTOR REFERRAL PROGRAM</h2>
-  <p class="cb-lead">Coldwell Banker Residential Property Management wants to be the trusted property management partner for local MLS agents.</p>
-  <p>This program is designed to create a professional referral relationship where agents can confidently refer clients to us, knowing that their client relationship will be protected and respected.</p>
-  <ul><li>Referral fees are paid per referred property placed under management.</li><li>Fees are paid on occupied properties when the management agreement is signed, and upon lease-up for vacant properties.</li></ul>
-  <h3 class="cb-subhead">REFERRAL FEE STRUCTURE</h3>
-  <div class="cb-grid"><div class="cb-value"><strong>$250</strong><span>Per property with monthly rent below $1,500</span></div><div class="cb-value"><strong>$500</strong><span>Per property with monthly rent of $1,500 or more</span></div></div>
-  <ul><li>Referral fees are paid for each referred property placed under management.</li><li>The program is designed to reward agents while creating long-term value for their clients.</li></ul>
-  <p>When you refer a client to Coldwell Banker Residential Property Management, you are adding a professional management partner while keeping your client relationship and future sales opportunities.</p>
-  <h3 class="cb-subhead">REFERRAL PROGRAM OVERVIEW</h3><div class="cb-canva"><iframe title="Realtor Referral Program" loading="lazy" allowfullscreen src="https://www.canva.com/design/DAHNrzmF_2Y/TMhVXOKMM7RzQF2kVdNEUA/view?embed"></iframe></div>
-  <a class="cb-button" href="https://cblubbockleasing.com/realtor-referral-program/" target="_blank" rel="noopener noreferrer">View original referral resource ↗</a>
- </div></section>
- <section class="cb-cta"><div class="cb-inner"><h2>QUESTIONS ABOUT REFERRALS?</h2><p>Contact Coldwell Banker Residential Property Management.</p><a href="tel:8067843271">806-784-3271</a></div></section>
-</InteriorLayout>
+<PageLayout
+  title="Realtor Referral Program"
+  eyebrow="For agents"
+  intro="Coldwell Banker Residential Property Management wants to be the trusted property management partner for local MLS agents."
+  section={{ label: 'Company' }}
+>
+  <section class="section">
+    <div class="container split">
+      <div class="prose">
+        <p>This program is designed to create a professional referral relationship where agents can confidently refer clients to us, knowing that their client relationship will be protected and respected.</p>
+        <p>When you refer a client to Coldwell Banker Residential Property Management, you are not losing the relationship. You are adding a professional property management partner who will protect your client, protect your future sales opportunity, and help the property perform as a stronger investment.</p>
+        <h2>How Referral Fees Work</h2>
+        <ul>
+          <li>Referral fees are paid per referred property placed under management.</li>
+          <li>Fees are paid on occupied properties when the management agreement is signed, and on lease-up for vacant properties.</li>
+          <li>The program is designed to reward agents while also creating long-term value for their clients.</li>
+        </ul>
+      </div>
+      <div class="fees">
+        <div class="card fee"><strong>$250</strong><p>per property for rentals <b>under $1,500</b> per month</p></div>
+        <div class="card fee"><strong>$500</strong><p>per property for rentals <b>at or above $1,500</b> per month</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight bg-paper">
+    <div class="container">
+      <div class="section-head"><h2>Program Overview</h2></div>
+      <div class="embed video"><iframe src="https://www.canva.com/design/DAHNrzmF_2Y/TMhVXOKMM7RzQF2kVdNEUA/view?embed" title="Realtor Referral Program overview" loading="lazy" allowfullscreen></iframe></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="narrow">
+      <div class="section-head"><h2>Refer a Client</h2><p>Send us the details and our business development team will follow up.</p></div>
+      <div class="embed"><iframe src="https://link.supportasap.net/widget/survey/TP484jWGwpgZOviNNHV7" title="Realtor referral form" loading="lazy" style="min-height:900px"></iframe></div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .split { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: start; }
+  .fees { display: grid; gap: 1.25rem; }
+  .fee { text-align: center; border-top: 4px solid var(--color-blue-600); }
+  .fee strong { display: block; font-family: var(--font-display); font-size: 3.4rem; color: var(--color-navy-800); line-height: 1; }
+  .fee p { margin-top: .5rem; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+</style>

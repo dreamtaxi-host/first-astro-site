@@ -1,5 +1,67 @@
-<footer class="footer"><div class="container footer-grid">
-  <div><strong>Coldwell Banker Residential Property Management</strong><p>Serving rental property owners and residents in Lubbock, Texas.</p><a href="tel:18067843271">806-784-3271</a></div>
-  <div><strong>Explore</strong><a href="/properties/">Properties</a><a href="/owner-info/">Owner Services</a><a href="/prospective-tenants/">Tenants</a><a href="/contact/">Contact</a></div>
-  <div><strong>Helpful Links</strong><a href="/privacy-policy/">Privacy Policy</a><a href="/terms-and-conditions/">Terms and Conditions</a><a href="http://www.trec.state.tx.us/pdf/forms/Miscellaneous/CN1-2.pdf">TREC Consumer Protection Notice</a><a href="https://images.static-ziprealty.com/images_personnel/v3/CB/1207/trec_1207.pdf">Information About Brokerage Services</a></div>
-</div><div class="container footer-bottom">© {new Date().getFullYear()} Coldwell Banker Residential Property Management · <span>Astro migration preview</span></div></footer>
+---
+import { site, nav, tel } from '../data/site';
+const year = new Date().getFullYear();
+const owners = nav.find((g) => g.label === 'Owners')!.links.slice(0, 5);
+const residents = nav.find((g) => g.label === 'Residents')!.links.slice(0, 6);
+---
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img src="/images/brand/logo.png" alt="Coldwell Banker Residential Property Management" width="220" height="59" loading="lazy" />
+      <p>Residential property management and rentals in Lubbock, Texas for over 20 years.</p>
+      <address>
+        <a href={site.address.mapUrl} rel="noopener">{site.address.street}<br />{site.address.city}, {site.address.state} {site.address.zip}</a>
+      </address>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><span>Main</span> <a href={tel(site.phones.main)}>{site.phones.main}</a></li>
+        <li><span>Service</span> <a href={tel(site.phones.service)}>{site.phones.service}</a></li>
+        <li><span>Accounting</span> <a href={tel(site.phones.accounting)}>{site.phones.accounting}</a></li>
+        <li><a href={`mailto:${site.emails.general}`}>{site.emails.general}</a></li>
+        <li><a href="/contact/">All contacts &amp; emails →</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Owners</h2>
+      <ul>{owners.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>Residents</h2>
+      <ul>{residents.map((l) => <li><a href={l.href} rel={l.external ? 'noopener' : undefined}>{l.label}</a></li>)}</ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p class="legal">
+      © {year} Coldwell Banker Real Estate LLC. All Rights Reserved. Coldwell Banker, the Coldwell Banker Logo and
+      "We Never Stop Moving" are registered service marks owned by Coldwell Banker Real Estate LLC. Coldwell Banker Real
+      Estate LLC fully supports the principles of the Fair Housing Act and the Equal Opportunity Act. Each Office Is
+      Independently Owned And Operated. Listing information is deemed reliable, but is not guaranteed.
+    </p>
+    <ul>
+      <li><a href="/privacy-policy/">Privacy Policy</a></li>
+      <li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li>
+      <li><a href={site.links.trecConsumerNotice} rel="noopener">TREC Consumer Protection Notice</a></li>
+      <li><a href={site.links.trecBrokerageInfo} rel="noopener">Information About Brokerage Services</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--color-navy-950); color: #c3d3e5; padding-top: 4rem; font-size: .95rem; }
+  .footer-grid { display: grid; gap: 2.5rem; grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+  .footer-brand img { width: 220px; margin-bottom: 1rem; }
+  .footer-brand p { margin-bottom: 1rem; }
+  address { font-style: normal; }
+  h2 { font-family: var(--font-display); font-size: 1.35rem; color: #fff; margin-bottom: .9rem; letter-spacing: .03em; text-transform: uppercase; }
+  ul { display: grid; gap: .5rem; }
+  a { text-decoration: none; }
+  a:hover { color: #fff; text-decoration: underline; }
+  li span { display: inline-block; min-width: 5.5rem; color: #8aa3be; }
+  .footer-bottom { margin-top: 3rem; padding: 1.5rem 0 2rem; border-top: 1px solid rgb(255 255 255 / .12); display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; font-size: .85rem; color: #8aa3be; }
+  .legal { max-width: 760px; line-height: 1.6; }
+  .footer-bottom ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+  @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }
+</style>

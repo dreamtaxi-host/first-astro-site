@@ -1,25 +1,188 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-const base = 'https://cblubbockleasing.com/wp-content/uploads/2022/10/';
-const cards = [
- {title:'Search Properties',href:'/properties-search-all/',image:'/images/rental-interior.webp'},
- {title:'Owner Services',href:'/owner-info/',image:'/images/property-interior.webp'},
- {title:'Prospective Tenants',href:'/prospective-tenants/',image:'CB-Home-Prospective-Tenant-576x1024.jpg'},
- {title:'Tenant Resources',href:'/tenant-forms/',image:'CB-Home-Tenant-Resources-576x1024.jpg'}
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import PostCard from '../components/PostCard.astro';
+import { site, tel } from '../data/site';
+import { getPosts } from '../lib/blog';
+
+const latest = (await getPosts()).slice(0, 3);
+
+const paths = [
+  { title: 'Find a Rental', text: 'Browse every available home, duplex and apartment we manage, with photos and self-showing options.', href: '/properties-search-all/', icon: 'search', cta: 'Search properties' },
+  { title: 'Property Owners', text: 'Full-service management, leasing only or management only. Pick the plan that fits how hands-on you want to be.', href: '/owner-info/', icon: 'home', cta: 'Owner services' },
+  { title: 'Applying to Rent', text: 'How to apply, what documents we need, fees and what happens after approval.', href: '/prospective-tenants/', icon: 'key', cta: 'Start here' },
+  { title: 'Current Residents', text: 'Pay rent, submit maintenance requests, set up utilities, give notice and find forms.', href: '/tenant-forms/', icon: 'file', cta: 'Resident resources' },
+] as const;
+
+const stats = [
+  { value: '90%', label: 'Occupancy rate' },
+  { value: '7 days', label: 'Turnaround to rent ready' },
+  { value: '< 30 days', label: 'Average time to lease' },
+  { value: '20+ years', label: 'Managing Lubbock rentals' },
+];
+
+const hats = ['Landlord', 'Repairman', 'Marketing Department', 'Leasing Agent', 'Collections', 'Accountant', 'Inspector'];
+
+const growth = [
+  { title: 'Competitive market rents', text: 'Pricing backed by monthly Lubbock leasing data, so rents keep pace with the market.' },
+  { title: 'Strong, steady cash flow', text: 'Easy online payment options for residents and ACH distributions for owners.' },
+  { title: 'Lower expenses', text: 'Preferred vendor pricing and quarterly inspections that catch small problems early.' },
+  { title: 'Added property value', text: 'Recommendations on the repairs and upgrades that actually pay back in rent.' },
+];
+
+const quotes = [
+  { quote: 'Coldwell Banker Property Management has been managing my properties for four years and have consistently provided excellent services. They have worked to get the rents up to market value while maintaining high occupancy. I could not be happier.', name: 'Paul DeLancey', role: 'Property Owner' },
+  { quote: 'Absolutely great to work with. They made the process of leasing a house seamless. They went over and above to be helpful.', name: 'Wes Thompson', role: 'Resident' },
+  { quote: 'The Coldwell Banker Property Management Team responds right away to requests for repairs. The staff are all very kind and courteous. Highly recommend!!', name: 'The Miller Family', role: 'Residents' },
 ];
 ---
-<BaseLayout title="Coldwell Banker Residential Property Management – Lubbock's Premiere Property Management Company">
-  <section class="hero" aria-labelledby="homepage-title"><div class="hero-overlay"><div class="hero-content">
-    <h1 id="homepage-title">YOUR PROPERTY.<br />OUR PRIORITY.</h1>
-    <p class="hero-subtitle">PROVIDING QUALITY RESIDENTIAL PROPERTY MANAGEMENT SERVICES &amp; RENTALS FOR OVER 20 YEARS.</p>
-    <div class="hero-actions"><a class="original-button" href="/management-quote/">MANAGE MY PROPERTY</a><a class="original-button" href="/properties-search-all/">FIND A RENTAL</a></div>
-    <a class="tracker-button" href="https://canva.link/a2dzz1gzwqyy5ao">2026 MARKET TRACKER</a>
-  </div></div></section>
-  <section class="section container"><div class="section-title"><p class="eyebrow blue">WELCOME</p><h2>Property Management &amp; Rental Resources</h2><p>Explore the resources and services most relevant to you.</p></div><div class="card-grid">{cards.map(card=><a class="picture-card" href={card.href}><img loading="lazy" src={card.image.startsWith('/') ? card.image : base+card.image} alt={card.title}/><span>{card.title}<b aria-hidden="true"> ↗</b></span></a>)}</div></section>
-  <section class="section grey"><div class="container center"><p class="eyebrow blue">WHY CHOOSE US</p><h2>Stress Free Property Management</h2><p class="lead">Specializing in Houses, Duplexes, Quadruplexes, and Small Apartments</p><div class="stats"><div><strong>90%</strong><span>Occupancy Rate</span></div><div><strong>7 Days</strong><span>Turnaround to Have Ready to Lease</span></div><div><strong>&lt; 30 Days</strong><span>To Lease</span></div></div></div></section>
-  <section class="section container two-col"><div><p class="eyebrow blue">OUR APPROACH</p><h2>How many hats do you wear as an investment property owner?</h2><p>Call today to simplify your life with our <strong>7 Success Steps</strong> to a more profitable and stress-free investment property portfolio.</p><a class="btn btn-primary" href="/management-quote/">Get a Management Quote</a></div><img class="feature-image" loading="lazy" src='/images/property-interior.webp' alt="Bright residential kitchen and living area"/></section>
-  <section class="section blue-panel"><div class="container center"><p class="eyebrow">REVENUE GROWTH</p><h2>We Keep Your Investment Rental Property Revenues Growing by...</h2><div class="benefits"><div>Keeping Competitive Market Rents</div><div>Keeping Cashflow Strong through Easy Payment Options</div><div>Reducing Expenses</div><div>Adding Value to your Property</div></div></div></section>
-  <section class="section container center"><p class="eyebrow blue">THE TALK AROUND TOWN</p><h2>What Our Clients Say</h2><blockquote>“Absolutely great to work with. They made the process of leasing a house seamless. They went over and above to be helpful.”</blockquote><p class="quote-name">— Wes Thompson</p><div class="actions centered"><a class="btn btn-primary" href="/testimonies/">Tenant Testimonials</a><a class="btn btn-secondary" href="/owner-testimonies/">Owner Testimonials</a></div></section>
-  <section class="section grey"><div class="container center"><p class="eyebrow blue">RESOURCES</p><h2>Useful Videos</h2><p>Watch property management resources and videos from our team.</p><a class="btn btn-primary" href="/video-library/">View Video Library</a><p class="market-link"><a href="https://canva.link/a2dzz1gzwqyy5ao">2026 Market Tracker ↗</a></p></div></section>
-  <section class="section cta"><div class="container center"><h2>Talk to Us About Your Property Needs</h2><p>Still uncertain about property management? Give us a call to see if we can help.</p><a class="phone" href="tel:18067843271">806-784-3271</a><div class="actions centered"><a class="btn btn-light" href="/contact/">Contact Us</a><a class="btn btn-outline" href="/management-quote/">Management Quote</a></div></div></section>
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="eyebrow">Lubbock, Texas · Since 2006</p>
+      <h1>Your Property.<br />Our Priority.</h1>
+      <p class="hero-lead">Quality residential property management and rentals for over 20 years. We specialize in houses, duplexes, fourplexes and small apartment communities.</p>
+      <div class="btn-row">
+        <a class="btn btn-accent" href="/management-quote/">Manage My Property</a>
+        <a class="btn btn-light" href="/properties-search-all/">Find a Rental</a>
+        <a class="btn btn-outline" href={site.links.marketTracker} rel="noopener">2026 Market Tracker ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="paths" aria-label="Where would you like to start?">
+    <div class="container grid-4">
+      {paths.map((p) => (
+        <a class="card" href={p.href}>
+          <span class="icon-badge"><Icon name={p.icon} /></span>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+          <span class="more">{p.cta} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Stress-free property management</p>
+        <h2>Results Owners Can Count On</h2>
+        <p>Specializing in houses, duplexes, fourplexes and small apartments across Lubbock and the surrounding area.</p>
+      </div>
+      <div class="grid-4 stats">
+        {stats.map((s) => <div class="stat"><strong>{s.value}</strong><span>{s.label}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-paper">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Our approach</p>
+        <h2>How Many Hats Do You Wear as an Investment Property Owner?</h2>
+        <ul class="hats">{hats.map((h) => <li>{h}</li>)}</ul>
+        <p class="lead">Call today to simplify your life with our <strong>7 Success Steps</strong> to a more profitable and stress-free investment property portfolio.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={tel(site.phones.main)}>Call {site.phones.main}</a>
+          <a class="btn btn-ghost" href="/fees-sfr/">See Plans &amp; Fees</a>
+        </div>
+      </div>
+      <img class="split-img" src="/images/brand/many-hats.jpg" alt="An investment property owner juggling many roles" loading="lazy" width="1000" height="667" />
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Revenue growth</p>
+        <h2>We Keep Your Rental Revenue Growing By…</h2>
+      </div>
+      <ol class="grid-4 growth">
+        {growth.map((g, i) => <li><span class="num">{i + 1}</span><h3>{g.title}</h3><p>{g.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The talk around town</p>
+        <h2>What Owners &amp; Residents Say</h2>
+      </div>
+      <div class="grid-3">
+        {quotes.map((q) => (
+          <figure class="card quote">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“{q.quote}”</blockquote>
+            <figcaption><strong>{q.name}</strong><span>{q.role}</span></figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="btn-row center">
+        <a class="btn btn-ghost" href="/owner-testimonies/">Owner Testimonials</a>
+        <a class="btn btn-ghost" href="/testimonies/">Resident Testimonials</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-paper">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Useful videos</p>
+        <h2>See How We Work</h2>
+      </div>
+      <div class="grid-2">
+        <div class="embed video"><iframe src="https://player.vimeo.com/video/1079648474?dnt=1" title="Coldwell Banker – What We Do" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+        <div class="embed video"><iframe src="https://player.vimeo.com/video/1081686981?dnt=1" title="Coldwell Banker – Why It Pays" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>
+      </div>
+      <div class="btn-row center"><a class="btn btn-ghost" href="/video-library/">Full Video Library</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">From the blog</p>
+        <h2>Lubbock Rental Market Updates</h2>
+        <p>Monthly leasing numbers and practical advice for rental property owners.</p>
+      </div>
+      <div class="grid-3">{latest.map((post) => <PostCard post={post} />)}</div>
+      <div class="btn-row center"><a class="btn btn-primary" href="/blog/">All Blog Posts</a></div>
+    </div>
+  </section>
+
+  <CtaBand />
 </BaseLayout>
+
+<style>
+  .hero {
+    position: relative; isolation: isolate; color: #fff; padding-block: clamp(5rem, 12vw, 9rem) clamp(7rem, 14vw, 10rem);
+    background: linear-gradient(100deg, rgb(6 26 51 / .9) 25%, rgb(6 26 51 / .35)), url('/images/hero-living-room.webp') center/cover;
+  }
+  .hero .eyebrow { color: var(--color-sky-400); }
+  .hero h1 { font-size: clamp(3.2rem, 8vw, 6rem); text-transform: uppercase; }
+  .hero-lead { font-size: clamp(1.1rem, 2vw, 1.35rem); max-width: 620px; color: #dce8f5; margin: 1.25rem 0 2rem; }
+  .paths { margin-top: clamp(-5rem, -9vw, -3.5rem); position: relative; }
+  .paths .card { display: flex; flex-direction: column; }
+  .paths .more { margin-top: auto; padding-top: 1rem; }
+  .stat { text-align: center; padding: 2rem 1rem; border-radius: var(--radius); background: var(--color-paper); border-top: 4px solid var(--color-blue-600); }
+  .stat strong { display: block; font-family: var(--font-display); font-size: clamp(2.4rem, 4vw, 3.2rem); color: var(--color-navy-800); line-height: 1.1; }
+  .stat span { color: var(--color-muted); font-weight: 500; }
+  .split { display: grid; gap: 3rem; grid-template-columns: 1.1fr 1fr; align-items: center; }
+  .split-img { border-radius: var(--radius); box-shadow: var(--shadow); }
+  .hats { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0; }
+  .hats li { padding: .4rem .9rem; border-radius: 999px; background: #fff; border: 1px solid var(--color-line); font-weight: 600; font-size: .92rem; color: var(--color-navy-800); }
+  .split .lead { margin-bottom: 1.5rem; color: var(--color-ink); }
+  .growth li { padding: 1.75rem; border-radius: var(--radius); background: rgb(255 255 255 / .06); border: 1px solid rgb(255 255 255 / .14); }
+  .growth .num { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--color-sky-400); color: var(--color-navy-950); font-weight: 700; margin-bottom: 1rem; }
+  .growth p { color: #c8d8ea; margin-top: .5rem; }
+  .quote { display: flex; flex-direction: column; }
+  .stars { color: #f5b301; letter-spacing: .15em; margin-bottom: .75rem; }
+  .quote blockquote { font-size: 1.02rem; color: var(--color-ink); flex: 1; }
+  .quote figcaption { margin-top: 1.25rem; display: grid; }
+  .quote figcaption span { color: var(--color-muted); font-size: .9rem; }
+  .center { justify-content: center; margin-top: 2rem; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+</style>

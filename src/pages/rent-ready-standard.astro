@@ -1,0 +1,81 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+
+const required = [
+  'Property cleaned to “Hotel Room Clean” standard',
+  'Carpet professionally cleaned and looks fresh',
+  'Vertical or mini-blinds installed on all bedroom windows',
+  'No personal property or items in the unit, including furniture, knickknacks, toiletries, shower curtains, tissue boxes, kitchen or bathroom items, soap dispensers, pictures, etc.',
+  'No personal items left in storage units, attics, or other areas of the property',
+  'Fences in good condition, with no missing pickets or broken support posts, standing independently without bracing',
+  'Fence gates operable, opening and closing with relative ease, with working locking mechanisms',
+  'No lawn equipment, including mowers, tools, etc.',
+  'Garage floor swept',
+  'No exterior debris',
+  'Lawn cut and trimmed',
+  'Landscaping fresh and clean',
+  'All light bulbs working',
+  'All mechanical components working as designed, including HVAC, plumbing, electrical systems, kitchen appliances, water softeners, sprinkler systems, and water filtration systems',
+  'Wood-burning fireplaces, if operational, clean of debris with a fireplace screen or heat-proof glass doors installed. If non-operational, the interior fireplace opening must be permanently sealed with an aesthetically pleasing material.',
+];
+const recommended = [
+  'All painted surfaces fresh with no mismatched touch-up areas; repaint corner to corner',
+  'Do not leave refrigerators, unless the fridge is built in',
+  'Do not provide a washer and dryer, unless a stackable set is the only one that will fit',
+  'Disconnect alarm systems or remove them from the house',
+  'Remove Ring doorbells and any exterior cameras',
+  'Remove draperies on windows',
+  'Remove any outdoor decor',
+];
+const security = [
+  'Doors and locks must function properly, per the Texas Property Code.',
+  'Windows must open, close, and lock properly, and window screens must be in good condition.',
+  'One window in each bedroom must be operable. This may require modifying or replacing an existing window.',
+  'Programmable locks or smart locks will be removed from doors.',
+  'Door locks must be Kwikset locks. We will replace Schlage locks.',
+  'Exterior doors must have a keyless deadbolt (thumb turn) and peepholes.',
+];
+const detectors = [
+  'Smoke detectors must be installed in all bedrooms, corridors outside of bedrooms, and living spaces.',
+  'Homes built before 1987 are not required to have hardwired smoke detectors unless specified by Texas Property Codes.',
+  'If a property has a hardwired smoke detector installed, we will not allow battery-operated smoke detectors.',
+  'Carbon monoxide detectors must be installed in areas between gas sources and sleeping quarters.',
+  'All-electric homes must have carbon monoxide detectors if the garage is attached to the house. The detector must be installed between the garage and sleeping quarters. Carbon monoxide detectors can be battery-operated.',
+];
+---
+<PageLayout
+  title="Rent Ready Standard"
+  eyebrow="For property owners"
+  intro="What your property needs before it goes on the market, so it leases faster and to better residents."
+  section={{ label: 'Owners', href: '/owner-info/' }}
+>
+  <section class="section">
+    <div class="narrow prose">
+      <p class="lead">Thank you for choosing Coldwell Banker to manage your property. To ensure a seamless transition and attract quality tenants, it is crucial that your property meets rent-ready standards.</p>
+      <p>You are not required to complete the necessary tasks yourself. Preparing a property can be daunting, and if you are unable to address the required items, our team is fully equipped to handle all make-ready preparations. If you have questions about specifics, we are always available to do a <strong>no-cost, no-obligation assessment</strong> of your property and give you our opinion of what it will need to be in the best possible marketable condition.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="container grid-2">
+      <div class="card"><h2 class="h">Required</h2><ul class="checklist">{required.map((r) => <li>{r}</li>)}</ul></div>
+      <div class="stack">
+        <div class="card"><h2 class="h">Recommendations</h2><ul class="checklist">{recommended.map((r) => <li>{r}</li>)}</ul></div>
+        <div class="card">
+          <h2 class="h">Security &amp; Security Devices</h2>
+          <ul class="checklist">{security.map((r) => <li>{r}</li>)}</ul>
+          <p class="more-link"><a href="/requirements-for-security-devices/">Full Texas security device requirements →</a></p>
+        </div>
+        <div class="card"><h2 class="h">Smoke &amp; Carbon Monoxide Detectors</h2><ul class="checklist">{detectors.map((r) => <li>{r}</li>)}</ul></div>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .h { font-size: 1.9rem; margin-bottom: 1.25rem; }
+  .stack { display: grid; gap: 1.5rem; align-content: start; }
+  .card .checklist { color: var(--color-ink); }
+  .more-link { margin-top: 1rem; }
+  .more-link a { color: var(--color-blue-600); font-weight: 600; }
+</style>

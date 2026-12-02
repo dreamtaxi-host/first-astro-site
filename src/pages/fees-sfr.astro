@@ -1,0 +1,19 @@
+---
+import FeesPage from '../components/FeesPage.astro';
+import { sfrPlans, sfrServices, portfolioPricing } from '../data/fees';
+---
+<FeesPage
+  kind="sfr"
+  title="Single Family Management Fees"
+  intro="Clear pricing for houses, duplexes and fourplexes. No management or leasing fees while a property is vacant."
+  plans={sfrPlans}
+  sharedServices={sfrServices}
+>
+  <div slot="after-plans" class="callout portfolio">
+    <p><strong>Own several properties? Ask about portfolio pricing.</strong> {portfolioPricing}</p>
+  </div>
+</FeesPage>
+
+<style>
+  .portfolio { margin-top: 1.5rem; }
+</style>

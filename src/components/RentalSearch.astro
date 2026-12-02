@@ -1,0 +1,24 @@
+---
+// Embeds the RentEngine listings search. Each property page passes its own filtered URL.
+import { site, tel } from '../data/site';
+interface Props { src: string; title: string }
+const { src, title } = Astro.props;
+---
+<section class="section-tight">
+  <div class="container">
+    <div class="search-tips">
+      <p><strong>Every listing can be self-scheduled.</strong> Click a property and choose a time that works for you. Use the sort, filter and map tools to narrow your search.</p>
+      <p>Questions or need help with a showing? Call <a href={tel(site.phones.main)}>{site.phones.main}</a>.</p>
+    </div>
+    <div class="embed listings"><iframe src={src} title={title} loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <p class="fallback">Listings not loading? <a href={src} rel="noopener">Open the property search in a new tab ↗</a></p>
+  </div>
+</section>
+
+<style>
+  .search-tips { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-bottom: 1.25rem; color: var(--color-muted); }
+  .search-tips strong { color: var(--color-navy-800); }
+  .search-tips a, .fallback a { color: var(--color-blue-600); font-weight: 600; }
+  .listings iframe { height: min(1100px, 85vh); min-height: 640px; }
+  .fallback { margin-top: .75rem; font-size: .92rem; color: var(--color-muted); }
+</style>

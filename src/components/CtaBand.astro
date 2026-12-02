@@ -1,0 +1,32 @@
+---
+import { site, tel } from '../data/site';
+interface Props { title?: string; text?: string }
+const {
+  title = 'Talk to Us About Your Property Needs',
+  text = 'Still uncertain about property management? Give us a call to see if we can help.',
+} = Astro.props;
+---
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-phone" href={tel(site.phones.main)}>{site.phones.main}</a>
+      <div class="btn-row">
+        <a class="btn btn-accent" href="/management-quote/">Get a Management Quote</a>
+        <a class="btn btn-outline" href="/contact/">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band { background: linear-gradient(120deg, var(--color-navy-800), var(--color-blue-600)); color: #fff; padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .cta-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; }
+  h2 { color: #fff; }
+  p { color: #d6e4f3; font-size: 1.1rem; margin-top: .5rem; max-width: 560px; }
+  .cta-phone { display: block; font-family: var(--font-display); font-size: clamp(2.2rem, 4vw, 3rem); text-decoration: none; margin-bottom: .75rem; }
+  .cta-phone:hover { color: var(--color-sky-400); }
+</style>

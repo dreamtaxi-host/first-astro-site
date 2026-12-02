@@ -1,0 +1,194 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { site, tel } from '../data/site';
+
+type Provider = { name: string; phone?: string; links: { label: string; href: string }[]; note?: string; partner?: boolean };
+type Area = { id: string; name: string; intro: string; groups: { label: string; providers: Provider[] }[] };
+
+const atmos: Provider = { name: 'Atmos Energy', phone: '888-286-6700', links: [{ label: 'Website', href: 'https://www.atmosenergy.com/' }] };
+const xcel: Provider = { name: 'Xcel Energy', phone: '800-895-4999', links: [{ label: 'Start service', href: 'https://tx.my.xcelenergy.com/s/moving/start-service' }] };
+const spec: Provider = { name: 'South Plains Electric Cooperative', phone: '806-775-7766', links: [{ label: 'Website', href: 'https://www.spec.coop/' }], note: 'Serves specific geographic areas. If your property is within its service territory, South Plains Electric may be the required provider.' };
+const reliant: Provider = {
+  name: 'Reliant Energy',
+  partner: true,
+  note: 'Preferred electric provider option for Coldwell Banker residents. Contact Damion Horton, Business Development Vendor Manager, Monday–Friday, 9:00 AM–5:00 PM.',
+  links: [
+    { label: 'View Reliant plans', href: 'https://shop.reliant.com/search-for-plans/?language_code=en_US&txtPromocode=LPAE6S&fromLP=agentcontactlessenroll&agentIdParam=R227612&partnerIdParam=PM001&locationIdParam=11' },
+    { label: 'Call Damion: 469-516-1483', href: 'tel:+14695161483' },
+    { label: 'Email Damion', href: 'mailto:damion.horton@nrg.com' },
+  ],
+};
+const txu: Provider = { name: 'TXU Energy', links: [{ label: 'View rental plans', href: 'https://www.txu.com/RENT' }] };
+const ptc: Provider = { name: 'Power to Choose', links: [{ label: 'Compare electric plans', href: 'https://powertochoose.org/' }], note: 'Compare available retail electric plans in the competitive Texas market.' };
+
+const areas: Area[] = [
+  {
+    id: 'lubbock', name: 'Lubbock',
+    intro: 'Water, sewer and trash are generally handled through City of Lubbock Utilities. Electric service varies by the property’s service territory; many Lubbock properties are in the competitive Texas electricity market.',
+    groups: [
+      { label: 'Water · Sewer · Trash', providers: [{ name: 'City of Lubbock Utilities', phone: '806-775-2509', links: [{ label: 'Start / transfer service', href: 'https://www.cityoflubbockutilities.com/manage-my-account/start-stop-or-transfer-service/' }] }] },
+      { label: 'Electric', providers: [reliant, spec, txu, ptc] },
+      { label: 'Natural Gas', providers: [atmos] },
+    ],
+  },
+  {
+    id: 'wolfforth', name: 'Wolfforth',
+    intro: 'Utility service may vary depending on the specific property and electric service territory.',
+    groups: [
+      { label: 'Electric', providers: [xcel, spec] },
+      { label: 'Water · Sewer · Trash', providers: [{ name: 'City of Wolfforth', phone: '806-855-4120', links: [{ label: 'Website', href: 'https://www.wolfforthtx.us/' }] }] },
+      { label: 'Natural Gas', providers: [atmos] },
+    ],
+  },
+  {
+    id: 'shallowater', name: 'Shallowater',
+    intro: 'Confirm the utility providers required for your specific property before establishing service.',
+    groups: [
+      { label: 'Electric', providers: [xcel, spec] },
+      { label: 'Water · Sewer · Trash', providers: [{ name: 'City of Shallowater', phone: '806-696-4300', links: [{ label: 'Website', href: 'https://shallowatertx.us/' }] }] },
+      { label: 'Natural Gas', providers: [atmos] },
+    ],
+  },
+  {
+    id: 'slaton', name: 'Slaton',
+    intro: 'Contact the appropriate utility providers to establish service before your scheduled move-in date.',
+    groups: [
+      { label: 'Electric', providers: [xcel] },
+      { label: 'Water · Sewer · Trash', providers: [{ name: 'City of Slaton', phone: '806-828-2000', links: [{ label: 'Website', href: 'https://www.slaton.texas.gov/' }] }] },
+      { label: 'Natural Gas', providers: [atmos] },
+    ],
+  },
+  {
+    id: 'idalou', name: 'Idalou',
+    intro: 'Establish all applicable utility services before your scheduled move-in date.',
+    groups: [
+      { label: 'Electric', providers: [xcel] },
+      { label: 'Water · Sewer · Trash', providers: [{ name: 'City of Idalou', phone: '806-892-2531', links: [{ label: 'Website', href: 'https://idaloutx.com/' }] }] },
+      { label: 'Natural Gas', providers: [atmos] },
+    ],
+  },
+  {
+    id: 'andrews', name: 'Andrews',
+    intro: 'Electric service is available through the competitive Texas retail electricity market for applicable properties. Compare plans before choosing a provider.',
+    groups: [{ label: 'Electric', providers: [reliant, txu, ptc] }],
+  },
+];
+
+const emailBody = [
+  'Hello,', '', 'I am submitting my utility information for my upcoming move-in.', '',
+  'Property Address: [ENTER PROPERTY ADDRESS]', 'Tenant Name: [ENTER YOUR FULL NAME]', 'Move-In Date: [ENTER MOVE-IN DATE]', '',
+  'Electric Provider: [ENTER PROVIDER]', 'Electric Account Number: [ENTER ACCOUNT NUMBER]', '',
+  'Gas Provider: [ENTER PROVIDER OR N/A]', 'Gas Account Number: [ENTER ACCOUNT NUMBER OR N/A]', '',
+  'Water Provider: [ENTER PROVIDER]', 'Water Account Number: [ENTER ACCOUNT NUMBER]', '',
+  'Service Start Date: [ENTER DATE UTILITIES WILL BE ACTIVE]', '', 'Thank you.',
+].join('\r\n');
+const utilityEmail = `mailto:${site.emails.utilities}?subject=${encodeURIComponent('Utility Information for Move-In')}&body=${encodeURIComponent(emailBody)}`;
+---
+<PageLayout
+  title="Set Up Your Utilities Before Move-In"
+  eyebrow="Residents · Move-in requirement"
+  intro="All required utilities must be in your name and active by your move-in date. Keys can’t be released until they are."
+  section={{ label: 'Residents', href: '/prospective-tenants/' }}
+  cta={false}
+>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Preferred method</p>
+        <h2>Submit Your Utility Information Through AppFolio</h2>
+        <p class="lead">Your AppFolio Online Portal shows which utilities your property needs and lets our staff confirm your transfer quickly. We strongly recommend finishing several days before move-in.</p>
+        <ol class="steps">
+          <li><strong>Log in to your AppFolio Online Portal.</strong> Review the utility information listed for your property so you know which services must be transferred.</li>
+          <li><strong>Establish or transfer your utility service.</strong> Contact each required provider and schedule service to begin no later than your move-in date.</li>
+          <li><strong>Update your utility information in AppFolio.</strong> Enter the requested account information so our staff can confirm your move-in requirements are complete.</li>
+        </ol>
+        <div class="btn-row">
+          <a class="btn btn-primary" href={site.links.residentPortal} rel="noopener">Open Resident Portal ↗</a>
+          <a class="btn btn-ghost" href="https://apps.apple.com/us/app/online-portal-by-appfolio/id1376350358" rel="noopener">iPhone App</a>
+          <a class="btn btn-ghost" href="https://play.google.com/store/apps/details?id=com.appfolio.resident_portal" rel="noopener">Android App</a>
+        </div>
+      </div>
+      <aside class="card">
+        <h3>Can’t use AppFolio?</h3>
+        <p>As a backup, email your utility information. This button opens a pre-written email; just replace the information in brackets before sending.</p>
+        <p><a class="btn btn-primary" href={utilityEmail}>Prepare Utility Email</a></p>
+        <p class="small">Please use AppFolio first whenever possible. It’s the fastest way for our team to verify your information.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section-tight bg-navy">
+    <div class="container">
+      <div class="section-head"><h2>Three Things to Remember</h2></div>
+      <div class="grid-3 remember">
+        <div><span class="num">1</span><h3>Start service early</h3><p>Don’t wait until move-in day. Providers may require advance notice, deposits or extra verification.</p></div>
+        <div><span class="num">2</span><h3>Provide your account info</h3><p>After transferring service, enter the required account information in your AppFolio portal.</p></div>
+        <div><span class="num">3</span><h3>Finish before key pickup</h3><p>Keys and possession can’t be released until all required transfers are completed and verified.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Local utility directory</p>
+        <h2>Find Your Utility Providers</h2>
+        <p>Providers vary by property. Always check your AppFolio portal first to see exactly which services your home requires.</p>
+      </div>
+      <nav class="area-nav" aria-label="Choose your city">{areas.map((a) => <a href={`#${a.id}`}>{a.name}</a>)}</nav>
+      {areas.map((a) => (
+        <section class="area" id={a.id}>
+          <h3 class="area-title">{a.name} Residents</h3>
+          <p class="area-intro">{a.intro}</p>
+          <div class="groups">
+            {a.groups.map((g) => (
+              <div class="group">
+                <p class="group-label">{g.label}</p>
+                {g.providers.map((p) => (
+                  <div class:list={['provider', { partner: p.partner }]}>
+                    {p.partner && <span class="badge">Coldwell Banker partner option</span>}
+                    <strong>{p.name}</strong>
+                    {p.note && <p>{p.note}</p>}
+                    <p class="links">
+                      {p.phone && <a href={tel(p.phone)}>{p.phone}</a>}
+                      {p.links.map((l) => <a href={l.href} rel="noopener">{l.label}</a>)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: start; }
+  .split h2 { margin-bottom: 1rem; }
+  .steps { counter-reset: s; display: grid; gap: 1rem; margin: 1.5rem 0 2rem; }
+  .steps li { counter-increment: s; position: relative; padding-left: 3rem; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 2rem; height: 2rem; border-radius: 50%; background: var(--color-blue-600); color: #fff; display: grid; place-items: center; font-weight: 700; }
+  aside p { margin-top: .75rem; }
+  .small { font-size: .88rem; }
+  .remember .num { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--color-sky-400); color: var(--color-navy-950); font-weight: 700; margin-bottom: .75rem; }
+  .remember p { color: #c8d8ea; margin-top: .4rem; }
+  .area-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 2.5rem; }
+  .area-nav a { padding: .45rem 1.1rem; border-radius: 999px; border: 1px solid var(--color-line); text-decoration: none; font-weight: 600; }
+  .area-nav a:hover { border-color: var(--color-blue-500); background: var(--color-sky-100); }
+  .area { padding: 2rem 0; border-top: 1px solid var(--color-line); }
+  .area-title { font-family: var(--font-display); font-weight: 600; font-size: 2rem; }
+  .area-intro { color: var(--color-muted); margin: .4rem 0 1.25rem; max-width: 760px; }
+  .groups { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .group-label { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--color-blue-600); margin-bottom: .5rem; }
+  .provider { padding: 1rem 1.1rem; border: 1px solid var(--color-line); border-radius: 12px; background: #fff; }
+  .provider + .provider { margin-top: .75rem; }
+  .provider.partner { border-color: var(--color-sky-400); background: var(--color-sky-100); }
+  .badge { display: inline-block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--color-navy-800); margin-bottom: .3rem; }
+  .provider strong { display: block; color: var(--color-navy-800); }
+  .provider p { font-size: .9rem; color: var(--color-muted); margin-top: .3rem; }
+  .links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+  .links a { color: var(--color-blue-600); font-weight: 600; }
+  @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+</style>

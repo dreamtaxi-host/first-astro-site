@@ -1,0 +1,123 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+
+const services = [
+  {
+    id: 'marketing', icon: 'megaphone', title: 'Marketing',
+    short: 'Expert market analysis for each property to maximize your return on investment.',
+    body: [
+      'Coldwell Banker has been an industry leader when it comes to cutting-edge technology to market your home. As soon as the management agreement is signed, we start our marketing process. A sign and lockbox go up, and the property is entered into our system with self-scheduling, so prospects can book a showing with our leasing agent or, in some cases, tour it themselves.',
+      'We take photos and video and post the listing to the MLS, and our system pushes it out to sites like Realtor.com, Apartments.com, Homes.com and many others. Your rental home is also advertised on cblubbockleasing.com. Typically, our full force of marketing will be in place 7–10 days from receiving the final paperwork.',
+    ],
+  },
+  {
+    id: 'tenant-screening', icon: 'users', title: 'Tenant Screening',
+    short: 'Extensive screening on every applicant, then we handle move-in, rent and maintenance.',
+    body: [
+      'Tenant screening is another vital part of what sets us apart from your everyday homeowner. New residents pose certain risks, and we try to minimize that chance through our screening process. We screen five categories: credit history, criminal check, sex offender history, employment verification, and rental history.',
+      'In no way will we discriminate based on race, religion, national origin, color, sex, creed, or sexual orientation. Tenant qualifying guidelines are set by the owner of the property as long as they do not violate any fair housing laws. Owners can make guidelines as strict or lenient as they wish.',
+    ],
+  },
+  {
+    id: 'rent-collection', icon: 'dollar', title: 'Rent Collection',
+    short: 'You get paid on time, every time, without chasing anyone for rent.',
+    body: [
+      'We make sure that you get paid on time, every time. Our automated collections and disbursement system takes care of the revenue flow of the property, and all entries are checked by our auditor monthly. Everything is documented in user-friendly forms that are always open for inspection by property owners and their representatives.',
+    ],
+  },
+  {
+    id: 'maintenance', icon: 'tools', title: 'Maintenance',
+    short: 'Fast, efficient repairs through our network of service providers.',
+    body: [
+      'Coldwell Banker Property Management handles repairs quickly and efficiently to keep tenants happy. Tenants can submit requests through their tenant portal, by email, or by text. Confirmation is sent immediately, and most repairs are completed within 48 hours of the request. Our service provider network can take care of any repair.',
+      'Repair costs are itemized and deducted from owner disbursements. Every monthly owner statement includes the work order request and a copy of the invoice. If a repair will cost more than $300 (not including tax), we contact you first.',
+    ],
+  },
+  {
+    id: 'financial-reporting', icon: 'chart', title: 'Financial Reporting',
+    short: 'Track your investment any time in the owner portal, plus monthly statements.',
+    body: [
+      'You can log in to your owner portal at any time to track your investment. Owner statements are sent in the first week of each month for the previous month, and can be generated at any time: email bookkeeping@cblubbock.com and the statement will be emailed within 24 hours.',
+      'Management fees are taken from rents collected by the 9th and 19th of each month; rents collected after the 19th are paid the following month. Owner disbursements go out on the 10th and the 20th of each month, electronically or by mailed check. Electronic payments typically take two banking business days to reach your account.',
+    ],
+  },
+  {
+    id: 'inspections', icon: 'search', title: 'Inspections',
+    short: 'Quarterly inspections with photos, AC filter changes and smoke detector tests.',
+    body: [
+      'Constant inspections are key to maintaining your property. Coldwell Banker contracts with a third party to perform quarterly inspections, which include an inspection report with photos, changing air conditioner filters, testing smoke detector batteries, and a smoke test of smoke detectors. The property is also inspected when a tenant moves out.',
+    ],
+  },
+] as const;
+
+const quotes = [
+  { quote: 'The staff at CB Prop Mgmt have really been a big help. They have really brought up some great ideas to help my rental property investment process to be more seamless and cost-effective and time efficient for me. Highly recommended.', name: 'Clay Enger' },
+  { quote: 'I had a couple of maintenance needs that were taken care of quickly and with skilled tradesmen - even on a weekend! Enjoy the convenience of online rental payment too!', name: 'Ric Guthrie' },
+  { quote: 'Everybody was very friendly. I was able to look at a house not long after requesting information and was moved in within a week. Great place to rent from.', name: 'Christi Hill' },
+];
+---
+<PageLayout
+  title="Owner Services"
+  eyebrow="For property owners"
+  intro="Marketing, screening, rent collection, maintenance, reporting and inspections, all handled by one local team."
+  section={{ label: 'Owners' }}
+  heroImage="/images/property-interior.webp"
+>
+  <div slot="hero" class="btn-row hero-actions">
+    <a class="btn btn-accent" href="/management-quote/">Get a Management Quote</a>
+    <a class="btn btn-outline" href="/fees-sfr/">Plans &amp; Fees</a>
+    <a class="btn btn-outline" href={site.links.ownerPortal} rel="noopener">Owner Portal Login ↗</a>
+  </div>
+
+  <section class="section">
+    <div class="container grid-3">
+      {services.map((s) => (
+        <a class="card" href={`#${s.id}`}>
+          <span class="icon-badge"><Icon name={s.icon} /></span>
+          <h3>{s.title}</h3>
+          <p>{s.short}</p>
+          <span class="more">Learn more ↓</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="section bg-paper">
+    <div class="narrow details">
+      {services.map((s) => (
+        <article id={s.id}>
+          <h2><span class="icon-badge"><Icon name={s.icon} /></span>{s.title}</h2>
+          {s.body.map((p) => <p>{p}</p>)}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">Reviews</p><h2>What Our Clients Say</h2></div>
+      <div class="grid-3">
+        {quotes.map((q) => (
+          <figure class="card">
+            <blockquote>“{q.quote}”</blockquote>
+            <figcaption>— {q.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <div class="btn-row center"><a class="btn btn-ghost" href="/owner-testimonies/">More Owner Testimonials</a></div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .hero-actions { margin-top: 2rem; }
+  .details article + article { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid var(--color-line); }
+  .details h2 { display: flex; align-items: center; gap: 1rem; font-size: 2.2rem; margin-bottom: 1rem; }
+  .details h2 .icon-badge { margin: 0; flex: none; }
+  .details p + p { margin-top: .9rem; }
+  figure blockquote { color: var(--color-ink); }
+  figcaption { margin-top: 1rem; font-weight: 700; color: var(--color-navy-800); }
+  .center { justify-content: center; margin-top: 2rem; }
+</style>

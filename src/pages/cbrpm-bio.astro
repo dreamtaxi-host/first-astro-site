@@ -1,0 +1,73 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+
+const sections = [
+  {
+    title: 'Core Competencies',
+    items: [
+      { h: 'Integrated Management Approach', p: 'Leveraging our extensive experience in multifamily management, we apply the same proven systems and strategies to the SFR market. This includes centralized maintenance coordination, advanced leasing technology, and tenant retention programs, ensuring that even large-scale SFR portfolios are managed with the same operational efficiency as multifamily complexes. Conversely, we incorporate key SFR practices—such as personalized tenant engagement and flexible property marketing—into our multifamily management, enhancing tenant satisfaction and lease-up rates.' },
+      { h: 'Single Family Rental (SFR) Portfolio Management', p: 'Specializing in managing large SFR portfolios for institutional investors, we provide comprehensive services, from initial lease-up to long-term maintenance and tenant retention. Owners with extensive portfolios, some valued at over $5 million, have entrusted us to grow their assets while optimizing returns and maintaining high standards of service.' },
+      { h: 'Multifamily (MF) Management', p: 'With over 400 multifamily units under management, we employ a hybrid management model that combines on-site managers with corporate oversight. Our team manages multiple sites efficiently while ensuring each property receives tailored attention. We use technology and hands-on experience to streamline operations, improve communication, and reduce vacancy rates.' },
+    ],
+  },
+  {
+    title: 'Investment Strategy and Support',
+    items: [
+      { h: 'Portfolio Growth', p: 'Proven track record of guiding investors from single-property ownership to large-scale portfolios. Our services extend to providing strategic advice on acquisitions, lease audits, and portfolio expansion. We ensure that investment decisions are backed by local market knowledge and long-term profitability analysis.' },
+      { h: 'Cross-Application of SFR and MF Concepts', p: 'Our management philosophy emphasizes a two-way exchange of best practices between SFR and MF management. From SFR, we bring personalized tenant engagement and neighborhood-level management strategies to our MF properties. From MF, we bring centralized maintenance, advanced technology integration, and structured leasing processes to SFR portfolios, ensuring that both asset classes benefit from a hybrid approach that maximizes efficiency and tenant satisfaction.' },
+      { h: 'Tailored SFR Management Approach', p: 'While our approach to SFR portfolios mirrors the successful principles of multifamily management—centralized operations, rigorous maintenance, and strategic tenant placement—we also understand that SFR properties require flexibility. We tailor our management to enhance the unique aspects of SFR, such as providing more autonomy to tenants, implementing community-driven marketing strategies, and focusing on tenant retention within neighborhoods.' },
+    ],
+  },
+  {
+    title: 'Operational Excellence',
+    items: [
+      { h: 'Quarterly Inspections & Maintenance', p: 'All properties, whether SFR or multifamily, are subject to quarterly inspections, where we replace AC filters, check smoke detectors, and assess the need for preventive maintenance. Each inspection is thoroughly documented with photographs, ensuring transparency for owners and maintaining property value.' },
+      { h: 'Technology-Driven Management', p: 'We employ cutting-edge self-showing technology and communication systems to maximize leasing efficiency and tenant satisfaction. Tenants use our portal for rent payments and service requests, while owners benefit from detailed financial reporting and real-time data access through customizable online portals.' },
+      { h: 'Seamless Transitions', p: 'Our team is highly experienced in transitioning SFR and multifamily portfolios with minimal disruption to tenants. Single-family home transitions are typically completed within two weeks, while multifamily transitions are managed within 30–45 days. Throughout, we prioritize tenant retention and operational continuity.' },
+    ],
+  },
+];
+---
+<PageLayout
+  title="About Coldwell Banker Residential Property Management"
+  eyebrow="Company overview"
+  intro="Backed by over 40 years of Coldwell Banker leadership in Lubbock, managing single-family and multifamily rentals since 2006."
+  section={{ label: 'Owners', href: '/owner-info/' }}
+>
+  <section class="section">
+    <div class="narrow prose">
+      <h2>Overview</h2>
+      <p>Coldwell Banker Residential Property Management operates with the backing of over 40 years of Coldwell Banker’s leadership in Lubbock, Texas. As a recognized gold standard in real estate brokerage, Coldwell Banker has built a legacy of professionalism, integrity, and excellence in the region. Since 2006, Coldwell Banker Residential Property Management has continued that tradition by delivering high-quality property management services tailored to both single-family and multifamily markets.</p>
+      <p>Our commitment to “doing the right thing” underpins every aspect of our operations, ensuring that we act in the best interest of both property owners and tenants. This focus on long-term relationships and ethical management has established us as a trusted partner for institutional investors and individual property owners alike.</p>
+    </div>
+    <div class="container facts grid-3">
+      <div class="fact"><strong>40+ years</strong><span>Coldwell Banker leadership in Lubbock</span></div>
+      <div class="fact"><strong>400+</strong><span>Multifamily units under management</span></div>
+      <div class="fact"><strong>2 weeks</strong><span>Typical single-family transition</span></div>
+    </div>
+  </section>
+
+  {sections.map((s, i) => (
+    <section class:list={['section', { 'bg-paper': i % 2 === 0 }]}>
+      <div class="container">
+        <div class="section-head"><h2>{s.title}</h2></div>
+        <div class="grid-3">{s.items.map((it) => <div class="card"><h3>{it.h}</h3><p>{it.p}</p></div>)}</div>
+      </div>
+    </section>
+  ))}
+
+  <section class="section">
+    <div class="narrow prose">
+      <h2>Strategic Partnerships</h2>
+      <p>Coldwell Banker Residential Property Management works closely with residential brokers, developers, and investment groups, providing deep insights into the unique opportunities available in mid-market regions like Lubbock. Our comprehensive support enables institutional investors to navigate market conditions, streamline operations, and maximize returns on both SFR and multifamily investments.</p>
+      <p><a class="btn btn-primary" href="/staff/">Meet the Team</a></p>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .facts { margin-top: 3rem; }
+  .fact { text-align: center; padding: 1.75rem 1rem; border-radius: var(--radius); background: var(--color-paper); border-top: 4px solid var(--color-blue-600); }
+  .fact strong { display: block; font-family: var(--font-display); font-size: 2.8rem; color: var(--color-navy-800); line-height: 1.1; }
+  .fact span { color: var(--color-muted); }
+</style>

@@ -1,0 +1,103 @@
+---
+// Contact / management-quote form.
+// If site.formEndpoint is set, the form POSTs there (any form service or a Cloudflare Worker).
+// Until then, Submit opens the visitor's email app with everything pre-filled and addressed to
+// the leasing inbox, so the form still works on day one.
+import { site } from '../data/site';
+interface Props { variant?: 'contact' | 'quote'; subject?: string }
+const { variant = 'contact', subject = variant === 'quote' ? 'Management quote request' : 'Website contact form' } = Astro.props;
+const roles = ['Interested in Management Services', 'Interested in Renting', 'Current Owner', 'Current Tenant', 'Current Vendor', 'Prospective Vendor'];
+const propertyTypes = ['Single Family Home', 'Duplex', 'Multiplex', 'Townhouse', 'Condo', 'Apartment', 'Loft', 'Mobile Home', 'Other'];
+---
+<form class="form inquiry" method="post" action={site.formEndpoint || undefined} data-mailto={site.emails.general} data-subject={subject}>
+  <input type="hidden" name="_subject" value={subject} />
+  <label class="hp" aria-hidden="true">Leave this empty <input name="company_website" tabindex="-1" autocomplete="off" /></label>
+
+  {variant === 'quote' && (
+    <fieldset>
+      <legend>About the property</legend>
+      <div class="row">
+        <label>Property address<input name="property_address" autocomplete="street-address" /></label>
+        <label>City<input name="property_city" autocomplete="address-level2" /></label>
+      </div>
+      <div class="row">
+        <label>Property type
+          <select name="property_type"><option value="">Choose one</option>{propertyTypes.map((t) => <option>{t}</option>)}</select>
+        </label>
+        <label>Occupancy status
+          <select name="occupancy"><option value="">Choose one</option><option>Vacant</option><option>Occupied by tenant</option><option>Occupied by owner</option></select>
+        </label>
+        <label>Estimated property value<input name="property_value" inputmode="numeric" /></label>
+      </div>
+    </fieldset>
+  )}
+
+  <fieldset>
+    {variant === 'quote' && <legend>About you</legend>}
+    <div class="row">
+      <label>First name *<input name="first_name" required autocomplete="given-name" /></label>
+      <label>Last name *<input name="last_name" required autocomplete="family-name" /></label>
+    </div>
+    <div class="row">
+      <label>Email *<input type="email" name="email" required autocomplete="email" /></label>
+      <label>Phone{variant === 'quote' && ' *'}<input type="tel" name="phone" required={variant === 'quote'} autocomplete="tel" /></label>
+    </div>
+    <label>Which one are you? *
+      <select name="role" required>
+        <option value="">Choose one</option>
+        {roles.map((r) => <option selected={variant === 'quote' && r === roles[0]}>{r}</option>)}
+      </select>
+    </label>
+    <label>Comment or message<textarea name="message" rows="5"></textarea></label>
+  </fieldset>
+
+  <label class="consent">
+    <input type="checkbox" name="sms_consent" value="yes" />
+    <span>I agree to receive SMS text messages from Coldwell Banker Residential Property Management. Message frequency varies. Standard message and data rates may apply. Text STOP to opt out, reply HELP for help.</span>
+  </label>
+
+  <div>
+    <button class="btn btn-primary" type="submit">{variant === 'quote' ? 'Request My Quote' : 'Send Message'}</button>
+  </div>
+  <p class="form-status" role="status" hidden></p>
+</form>
+
+<style>
+  fieldset { display: grid; gap: 1rem; border: 0; padding: 0; margin: 0; }
+  fieldset + fieldset { margin-top: .5rem; }
+  legend { font-family: var(--font-display); font-size: 1.5rem; color: var(--color-navy-800); margin-bottom: .75rem; }
+  .form-status { padding: .9rem 1.1rem; border-radius: 10px; background: var(--color-sky-100); color: var(--color-navy-800); font-weight: 600; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('form.inquiry').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      const data = new FormData(form);
+      if (data.get('company_website')) { e.preventDefault(); return; } // spam bot
+      const status = form.querySelector<HTMLElement>('.form-status')!;
+      e.preventDefault();
+
+      if (form.getAttribute('action')) {
+        try {
+          const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+          if (!res.ok) throw new Error(String(res.status));
+          form.reset();
+          status.textContent = 'Thank you! Your message was sent. Our team will be in touch soon.';
+        } catch {
+          status.textContent = 'Sorry, something went wrong. Please call 806-784-3271 or email us directly.';
+        }
+        status.hidden = false;
+        return;
+      }
+
+      // No form service configured yet: hand the message to the visitor's email app.
+      const lines = [...data.entries()]
+        .filter(([k, v]) => !k.startsWith('_') && k !== 'company_website' && String(v).trim())
+        .map(([k, v]) => `${k.replace(/_/g, ' ')}: ${v}`);
+      const href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(form.dataset.subject ?? '')}&body=${encodeURIComponent(lines.join('\n'))}`;
+      window.location.href = href;
+      status.textContent = 'Your email app should open with your message ready to send. If it doesn’t, email ' + form.dataset.mailto + ' or call 806-784-3271.';
+      status.hidden = false;
+    });
+  });
+</script>

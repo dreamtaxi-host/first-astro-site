@@ -1,0 +1,93 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import Icon from '../components/Icon.astro';
+import { site, tel } from '../data/site';
+
+const phones = [
+  { label: 'Main office', n: site.phones.main },
+  { label: 'Service', n: site.phones.service },
+  { label: 'Accounting', n: site.phones.accounting },
+  { label: 'Squad A', n: site.phones.squadA },
+  { label: 'Squad B', n: site.phones.squadB },
+  { label: 'Apartment Team', n: site.phones.apartments },
+];
+const inboxes = [
+  { name: 'Squad A', email: site.emails.squadA, use: 'General property management questions for properties assigned to Squad A. Monitored by the Property Manager, Executive Property Manager, and Property Associate.' },
+  { name: 'Squad B', email: site.emails.squadB, use: 'General property management questions for properties assigned to Squad B. Monitored by the Property Manager, Executive Property Manager, and Property Associate.' },
+  { name: 'Apartment Team', email: site.emails.apartments, use: 'Apartment-specific properties, leasing support, and general apartment management inquiries.' },
+  { name: 'Applications', email: site.emails.application, use: 'Application questions, supporting documents, rental history verification requests, or help with the application process.' },
+  { name: 'Maintenance', email: site.emails.maintenance, use: 'Follow-up on work already in progress or general maintenance concerns. Submit new work orders through your resident portal for the fastest service.' },
+  { name: 'Notices', email: site.emails.notices, use: 'Formal Notice to Vacate or any lease-required formal written notice.' },
+  { name: 'Renewals', email: site.emails.renewal, use: 'Lease renewal requests, renewal questions, or to tell us you intend to renew.' },
+  { name: 'Vendor Bids', email: site.emails.bids, use: 'Bid proposals, estimates, or pricing for requested work and services.' },
+  { name: 'Bookkeeping', email: site.emails.bookkeeping, use: 'Vendor invoices, billing documentation, payment questions, or accounting correspondence.' },
+];
+---
+<PageLayout
+  title="Contact Us"
+  eyebrow="We're here to help"
+  intro="Call, email, stop by the office or send us a message below."
+  cta={false}
+>
+  <section class="section">
+    <div class="container contact-grid">
+      <div class="card">
+        <span class="icon-badge"><Icon name="phone" /></span>
+        <h2>Call</h2>
+        <ul class="phones">{phones.map((p) => <li><span>{p.label}</span><a href={tel(p.n)}>{p.n}</a></li>)}</ul>
+        <p class="note">These numbers cannot send or receive text messages.</p>
+      </div>
+      <div class="card" id="our-location">
+        <span class="icon-badge"><Icon name="pin" /></span>
+        <h2>Visit</h2>
+        <address>{site.name}<br />{site.address.street}<br />{site.address.city}, Texas {site.address.zip}</address>
+        <a class="btn btn-ghost" href={site.address.mapUrl} rel="noopener">Get Directions</a>
+        <div class="embed map"><iframe src={site.address.embedUrl} title="Map of our office" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-paper">
+    <div class="container">
+      <div class="section-head">
+        <h2>Which Email Should I Use?</h2>
+        <p>Each inbox goes straight to the right team, so your request is handled faster. Unsure? Your Property Manager's direct email always works, and our general inbox <a href={`mailto:${site.emails.general}`}>{site.emails.general}</a> is still available.</p>
+      </div>
+      <div class="grid-3">
+        {inboxes.map((b) => (
+          <div class="card inbox">
+            <h3>{b.name}</h3>
+            <a href={`mailto:${b.email}`}>{b.email}</a>
+            <p>{b.use}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="email-sign-up">
+    <div class="narrow">
+      <div class="section-head"><h2>Send Us a Message</h2><p>We'll route it to the right person and get back to you.</p></div>
+      <div class="card"><InquiryForm variant="contact" /></div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem; }
+  .contact-grid h2 { font-size: 2rem; margin-bottom: 1rem; }
+  .phones { display: grid; gap: .55rem; }
+  .phones li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed var(--color-line); padding-bottom: .5rem; }
+  .phones span { color: var(--color-muted); }
+  .phones a { font-weight: 700; color: var(--color-navy-800); text-decoration: none; }
+  .note { margin-top: 1rem; font-size: .88rem; }
+  address { font-style: normal; margin-bottom: 1rem; color: var(--color-ink); }
+  .map { margin-top: 1.25rem; }
+  .map iframe { height: 260px; }
+  .section-head a { color: var(--color-blue-600); }
+  .inbox h3 { margin-bottom: .25rem; }
+  .inbox a { color: var(--color-blue-600); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+  .inbox p { margin-top: .6rem; font-size: .93rem; }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+</style>

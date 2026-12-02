@@ -1,0 +1,59 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import { site, tel } from '../data/site';
+
+const benefits = [
+  'Common sense management', 'Quarterly inspections', 'Portfolio review and analysis on future purchases',
+  'Dedicated team for your property', 'Automated owner statements', 'Online owner portal access',
+  'Industry-leading marketing tools', '24/7 maintenance request handling', 'Prompt response to tenant requests',
+  'Low vacancy rate', 'Low time on market', 'Industry-specific local knowledge',
+];
+const tasks = [
+  'Fill vacancies', 'Advertise your rental', 'Handle tenant inquiries', 'Background and credit investigations',
+  'Application processing', 'Lease signing', 'Full-service repair', 'Rent collection', 'Accounting',
+  'Handle tenant excuses', 'Evictions',
+];
+---
+<PageLayout
+  title="Let Us Manage Your Rental Property"
+  eyebrow="Get a management quote"
+  intro="Over 1,100 single-family homes, townhouses, condos and apartments managed within a 100-mile radius of Lubbock, Texas."
+  section={{ label: 'Owners', href: '/owner-info/' }}
+  cta={false}
+>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <p class="lead">We offer a full range of property management services tailored to you as an investor, homeowner, or landlord. We treat your investment as if it was ours. So from the accidental landlord to the most experienced of real estate investors, we will make sure to structure a management plan around your needs.</p>
+
+        <h2>The Benefits of Coldwell Banker Leasing</h2>
+        <ul class="checklist cols-2">{benefits.map((b) => <li>{b}</li>)}</ul>
+
+        <h2>What We Do as Your Property Manager</h2>
+        <ul class="checklist cols-2">{tasks.map((t) => <li>{t}</li>)}</ul>
+
+        <div class="callout talk">
+          <p><strong>Rather talk it through?</strong> Call <a href={tel(site.phones.main)}>{site.phones.main}</a> or <a href="/fees-sfr/#consultation">book a free 15-minute consultation</a>. You can also <a href="/fees-sfr/">compare plans and fees</a>.</p>
+        </div>
+      </div>
+
+      <div class="card form-card" id="quote-form">
+        <h2>Inquire About Our Services</h2>
+        <p>Tell us about your property and we’ll prepare a no-obligation quote.</p>
+        <InquiryForm variant="quote" />
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .split h2 { font-size: 2rem; margin: 2.5rem 0 1rem; }
+  .talk { margin-top: 2.5rem; }
+  .talk a { color: var(--color-blue-600); font-weight: 600; }
+  .form-card { position: sticky; top: 140px; }
+  .form-card h2 { font-size: 2rem; }
+  .form-card > p { margin: .5rem 0 1.5rem; }
+  @media (max-width: 960px) { .split { grid-template-columns: 1fr; } .form-card { position: static; } }
+</style>

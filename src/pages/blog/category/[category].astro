@@ -1,0 +1,33 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { getPosts, categorySlug } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const categories = [...new Set(posts.flatMap((p) => p.data.categories))];
+  return categories.map((name) => ({
+    params: { category: categorySlug(name) },
+    props: { name, posts: posts.filter((p) => p.data.categories.includes(name)), categories: categories.sort() },
+  }));
+}
+const { name, posts, categories } = Astro.props;
+---
+<PageLayout title={name} eyebrow="Blog" intro={`${posts.length} posts in ${name}.`} section={{ label: 'Blog', href: '/blog/' }}>
+  <section class="section">
+    <div class="container">
+      <nav class="filters" aria-label="Blog categories">
+        <a href="/blog/">All posts</a>
+        {categories.map((c) => <a href={`/blog/category/${categorySlug(c)}/`} aria-current={c === name ? 'page' : undefined}>{c}</a>)}
+      </nav>
+      <div class="grid-3">{posts.map((post) => <PostCard post={post} />)}</div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+  .filters a { padding: .45rem 1rem; border-radius: 999px; border: 1px solid var(--color-line); text-decoration: none; font-weight: 600; font-size: .92rem; }
+  .filters a:hover { border-color: var(--color-blue-500); }
+  .filters a[aria-current] { background: var(--color-navy-800); border-color: var(--color-navy-800); color: #fff; }
+</style>

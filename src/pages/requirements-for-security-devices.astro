@@ -1,0 +1,46 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+const code = 'https://statutes.capitol.texas.gov/Docs/PR/htm/PR.92.htm#92.153';
+const items = [
+  ['Keyed deadbolt height', 'Installed between 36″ and 48″ above the floor (up to 54″ if installed before 9/1/93).'],
+  ['Keyless deadbolt or other keyless bolting device height', 'Installed between 36″ and 48″ above the floor (up to 54″ if installed before 9/1/93).'],
+  ['Sliding door pin lock height', 'Installed between 0″ and 48″ above the floor (up to 54″ if installed before 9/1/93).'],
+  ['Keyless bolting device and door viewer', 'On each exterior door of the dwelling.'],
+  ['Bolt throws', '1″ for keyed and keyless deadbolts installed after 9/1/93 (none specified before that date).'],
+  ['Metal strike plates', 'Required for doorknob locks, keyed deadbolts, and keyless deadbolts, except where door jambs are metal.'],
+  ['Screw lengths', 'None specified; however, 3″ screws are recommended for all hinges and strike plates.'],
+  ['Upper floors', 'Requirements for security devices apply regardless of how high or on what floor the doors and windows are located.'],
+  ['Deactivation or non-installation of keyless device', 'Permitted (not required) with a written request by separate document, written certification that the resident or occupant is over 55 years of age or has a physical or mental disability, and the landlord has no reason to believe the certification is false. We suggest deactivating only the main entry door, not all exterior doors.'],
+  ['Keyless deadbolts or keyless bolting devices', 'On all exterior entry doors, including the door leading into the garage from the dwelling unit.'],
+  ['Keyed deadbolts or keyed doorknob locks', 'On all exterior entry doors, including the door leading directly into the garage from the dwelling unit. Doorknob locks may be deactivated if at least one exterior door has a keyed deadbolt or keyed doorknob lock. Keyed deadbolt locks may be deactivated if at least one exterior door has a deadbolt or keyed doorknob lock and the keyed deadbolt was installed in a timely manner according to law.'],
+  ['Door viewers', 'Each exterior door, including the door leading directly into the garage from the dwelling unit. May be a door viewer (peephole), clear glass pane, or one-way mirror in the door, even if there is a clear glass panel or window immediately next to the door.'],
+  ['Pin locks', 'Each sliding glass door MUST have a pin lock, preferably at the bottom. “Lever” type is best. A pin lock at the top of a sliding glass door may violate fire code, since a child or person with a disability may not be able to reach it.'],
+  ['Security bars or door handle latches', 'Each sliding glass door MUST have either a security bar (Charlie bar) or door handle latch. Specially designed bars to fit “outside sliders” are available from most locksmiths.'],
+  ['Window latches', 'All windows must have original latches or after-market latches.'],
+  ['French doors', 'All French doors must have a threshold bolt and upper doorjamb bolt with 3/4″ throw on one door, and the other door must have a keyless deadbolt or keyless bolting device. If used as a main entry door, there must also be a keyed deadbolt or keyed doorknob lock.'],
+  ['Automatic door closers', 'Required on each hinged door that opens directly into the pool yard of a building of two or more units (Health & Safety Code, Sec. 757.006); recommended for single-family rentals. Spring-loaded door hinge pins are suggested.'],
+  ['Window screens, screen door and screen door hook', 'Not required by statute. If a window opens on a pool yard or has a screen, it must have a screen latch or be permanently affixed with screws (Health & Safety Code, Sec. 757.007 – pool yard statute).'],
+  ['Required to re-key', 'The Texas Property Code requires that locks be re-keyed when owners vacate and at each tenant turnover. Re-keying is at the owner’s expense.'],
+];
+---
+<PageLayout
+  title="Required Specifications for Security Devices"
+  eyebrow="Texas Property Code, Chapter 92, Subchapter D"
+  intro="The security devices Texas law requires on rental homes, and what we do to keep your property compliant."
+  section={{ label: 'Owners', href: '/owner-info/' }}
+>
+  <section class="section">
+    <div class="narrow">
+      <p class="intro-link"><a class="btn btn-ghost" href={code} rel="noopener">Read the Texas Security Device Code ↗</a></p>
+      <dl class="terms">{items.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+      <div class="callout note">
+        <p><strong>How we handle it:</strong> We contact a licensed locksmith to install locking devices or re-key as needed to comply with the law for each new tenant. This is an expense charged to the owner’s account. Leasing Only owners are responsible for this service within seven days of the lease date. We recommend hiring a professional with Texas Security Code knowledge to ensure compliance.</p>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .intro-link { margin-bottom: 2rem; }
+  .note { margin-top: 2.5rem; }
+</style>

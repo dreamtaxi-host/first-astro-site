@@ -1,0 +1,34 @@
+---
+// Interior page: a hero banner with the title, then the page content, then the
+// "Talk to us" band. Pass cta={false} to hide the band.
+import BaseLayout from './BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  eyebrow?: string;
+  intro?: string;
+  heroImage?: string;
+  section?: { label: string; href?: string };
+  cta?: boolean;
+}
+const { title, description, eyebrow, intro, heroImage = '/images/rental-interior.webp', section, cta = true } = Astro.props;
+---
+<BaseLayout title={title} description={description ?? intro}>
+  <section class="page-hero" style={`--hero-img:url('${heroImage}')`}>
+    <div class="container">
+      {section && (
+        <p class="breadcrumb">
+          <a href="/">Home</a> / {section.href ? <a href={section.href}>{section.label}</a> : section.label}
+        </p>
+      )}
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {intro && <p>{intro}</p>}
+      <slot name="hero" />
+    </div>
+  </section>
+  <slot />
+  {cta && <CtaBand />}
+</BaseLayout>

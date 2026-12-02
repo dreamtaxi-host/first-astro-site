@@ -1,0 +1,14 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import RentalSearch from '../components/RentalSearch.astro';
+const src = 'https://rentengine.io/c/coldwellbankerresidentialpropertymanagement?desktopViewStartAs=grid&mobileViewStartAs=grid&sortBy=id&defaultSortDirection=asc&multifamilyPropertyIds=c21d9f14-4b87-4bf6-90eb-2cfe779c600c%2C78597b81-51e6-41a3-a95b-ef2521910eee%2C57f30c8b-9a19-4417-a450-5c0920efa0ff%2Caa32f17d-46c2-42b2-82dd-f135562961f3%2C81ab5b8a-2ed6-4a25-b13d-30eea58706b4%2C4c37a312-fe97-4b40-a85a-3cd2b1b06940&utm_source=All_Available_Properties';
+---
+<PageLayout
+  title="Andrews Rentals"
+  eyebrow="Properties"
+  intro="Available rentals in Andrews, Texas. Already know the one you want? Click Apply on the listing."
+  section={{ label: 'Properties', href: '/properties-search-all/' }}
+  cta={false}
+>
+  <RentalSearch src={src} title="Available rentals in Andrews" />
+</PageLayout>

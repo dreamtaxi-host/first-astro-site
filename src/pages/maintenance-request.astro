@@ -1,12 +1,22 @@
 ---
-import InteriorLayout from '../components/InteriorLayout.astro';
-const maintenanceUrl='https://go.latchel.com/cb-lubbock-leasing/maintenance-request';
+// Kept so old links keep working; maintenance requests are handled by Latchel.
+import PageLayout from '../layouts/PageLayout.astro';
+import { site, tel } from '../data/site';
 ---
-<InteriorLayout title="Maintenance Requests">
-<section class="cb-page-hero alt"><h1>MAINTENANCE REQUESTS</h1></section>
-<section class="cb-section"><div class="cb-inner cb-text"><h2 class="cb-title">REQUEST MAINTENANCE</h2>
-<p>Maintenance requests are managed through the existing Latchel service. To submit a request, use the link below.</p>
-<p><a class="cb-button" href={maintenanceUrl} target="_blank" rel="noopener noreferrer">Open Maintenance Request Form ↗</a></p>
-<p class="cb-note">This test site does not collect or submit maintenance requests. The button goes to the external Latchel page you provided. Please test that destination before sharing the site for operational use.</p>
-</div></section>
-</InteriorLayout>
+<PageLayout
+  title="Maintenance Requests"
+  eyebrow="Residents"
+  intro="Submit new repair requests online any time, day or night."
+  section={{ label: 'Residents' }}
+  cta={false}
+>
+  <section class="section">
+    <div class="narrow prose">
+      <p>New work orders go through our maintenance partner, Latchel. You'll get updates on your request and can add photos of the problem.</p>
+      <p><a class="btn btn-primary" href={site.links.maintenance} rel="noopener">Submit a Maintenance Request ↗</a></p>
+      <div class="callout">
+        <p><strong>Following up on a request already in progress?</strong> Email <a href={`mailto:${site.emails.maintenance}`}>{site.emails.maintenance}</a> or call our service line at <a href={tel(site.phones.service)}>{site.phones.service}</a>.</p>
+      </div>
+    </div>
+  </section>
+</PageLayout>

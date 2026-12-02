@@ -1,0 +1,10 @@
+---
+import FeesPage from '../components/FeesPage.astro';
+import { mfPlans } from '../data/fees';
+---
+<FeesPage
+  kind="mf"
+  title="Multifamily Management Fees"
+  intro="Corporate, onsite or shared-onsite management for apartment communities, from small complexes to 40+ units."
+  plans={mfPlans}
+/>

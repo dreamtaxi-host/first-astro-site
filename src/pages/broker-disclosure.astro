@@ -1,18 +1,53 @@
 ---
-import InteriorLayout from '../components/InteriorLayout.astro';
+import PageLayout from '../layouts/PageLayout.astro';
+const keyForm = 'https://docs.google.com/forms/d/e/1FAIpQLSc-4g-vjC75gnLxHdbscOudFBORKVEn4LH_uDq_YXROJdcnSg/viewform';
+const tiers = [
+  { range: '$500 – $999', fee: '$150' },
+  { range: '$1,000 – $1,499', fee: '$200' },
+  { range: '$1,500 – $1,999', fee: '$250' },
+  { range: '$2,000 +', fee: '$300' },
+];
 ---
-<InteriorLayout title="Broker Compensation Disclosure">
- <section class="cb-page-hero alt"><h1>BROKER COMPENSATION AGREEMENT</h1></section>
- <section class="cb-section"><div class="cb-inner cb-text">
- <h2 class="cb-title">BROKER COMPENSATION AGREEMENT</h2>
- <p>Coldwell Banker Residential Property Management is committed to working with MLS agents and complying with the new regulations of the NAR settlement agreement. Every listing from Coldwell Banker Residential Property Management will offer Tenant's Agent compensation.</p>
- <p>To be eligible for compensation, you must show the property and get your client to apply. We will process the application and contact your client for additional information. Once the tenant has moved in, we will pay the commission. Commission amounts are based on base rents and exclude additional fees such as pet rent or home assistance fees.</p>
- <p>A copy of your tenant representation agreement is required if you wish to participate in the leasing process and receive leases.</p>
- <h2 class="cb-title">COMMISSION BREAK DOWNS</h2>
- <div class="cb-tiers"><div class="cb-tier"><h3>$500–$999 MONTHLY RENT</h3><strong>$150</strong></div><div class="cb-tier"><h3>$1,000–$1,499 MONTHLY RENT</h3><strong>$200</strong></div><div class="cb-tier"><h3>$1,500–$1,999 MONTHLY RENT</h3><strong>$250</strong></div><div class="cb-tier"><h3>$2,000+ MONTHLY RENT</h3><strong>$300</strong></div></div>
- <h2 class="cb-title">SHOWING INSTRUCTIONS</h2><p>Most listings are entered into MLS and can be scheduled through ShowingTime. Vacant properties are listed as Go and Show. Occupied properties require a courtesy notification.</p>
- <p>Occupied properties cannot be shown the same day. The resident needs at least one day to prepare for a showing. No Sunday showings are permitted. Showing rules are established in ShowingTime.</p>
- <h2 class="cb-title">PRE-LEASING UNITS</h2><p>Pre-leasing properties are on the market before the current leases expire. This is common near Texas Tech University, with leases expiring in June and July and move-ins occurring in July or August.</p><p>These properties are not placed in the MLS, but showings can be scheduled through the company website. Key requests are handled through the original site's checkout form.</p>
- <a class="cb-button" href="https://cblubbockleasing.com/broker-disclosure/" target="_blank" rel="noopener noreferrer">Original broker disclosure and key request ↗</a>
- </div></section>
-</InteriorLayout>
+<PageLayout
+  title="Broker Compensation Disclosure"
+  eyebrow="For agents"
+  intro="Every listing from Coldwell Banker Residential Property Management offers Tenant's Agent compensation."
+  section={{ label: 'Company' }}
+>
+  <section class="section">
+    <div class="narrow prose">
+      <h2>Broker Compensation Agreement</h2>
+      <p>Coldwell Banker Residential Property Management is committed to working with MLS agents and complying with the new regulations of the NAR settlement agreement. Every listing from Coldwell Banker Residential Property Management will offer Tenant’s Agent compensation.</p>
+      <p>To be eligible for compensation, you must show the property and get your client to apply. We will then process the application and contact your client for additional information needed for approval. Once the tenant has moved in, we will pay the commission. Commission amounts are paid on base rents, with no additional fees or charges tenants may be subject to, such as pet rent or home assistance fees.</p>
+      <p>We need a copy of your tenant representation agreement if you want to be included in the leasing process and have leases sent to you.</p>
+    </div>
+  </section>
+
+  <section class="section-tight bg-paper">
+    <div class="container">
+      <div class="section-head"><h2>Commission Breakdown</h2><p>Based on monthly base rent.</p></div>
+      <div class="grid-4">
+        {tiers.map((t) => <div class="card tier"><p>{t.range}<br /><small>monthly rent</small></p><strong>{t.fee}</strong></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="narrow prose">
+      <h2>Showing Instructions</h2>
+      <p>The majority of our listings will be listed through MLS and can be scheduled through ShowingTime. Vacant properties will be listed as Go and Show. Occupied properties will be listed as a courtesy notification.</p>
+      <p>Occupied properties cannot be shown on the same day. The occupying resident must have at least a day to prepare for showings, and there are no Sunday showings. We will establish the showing rules in ShowingTime.</p>
+      <h2>Pre-Leasing Units</h2>
+      <p>We define Pre-Leasing Properties as those on the market now, but the lease will not expire for some time. This is typically done for properties close to Texas Tech University, with leases expiring in June and July. These properties will typically go on the market in February, with availability for move-ins in July and August.</p>
+      <p>These properties will not be placed in the MLS. However, you can schedule a showing through our site. After you schedule through our site, you may request a key using our key checkout form.</p>
+      <p><a class="btn btn-primary" href={keyForm} rel="noopener">Key Checkout Form ↗</a></p>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .tier { text-align: center; }
+  .tier p { font-weight: 700; color: var(--color-navy-800); }
+  .tier small { font-weight: 400; color: var(--color-muted); }
+  .tier strong { display: block; font-family: var(--font-display); font-size: 3rem; color: var(--color-blue-600); margin-top: .5rem; }
+</style>

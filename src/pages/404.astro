@@ -1,0 +1,16 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { site, tel } from '../data/site';
+---
+<PageLayout title="Page Not Found" eyebrow="404" intro="We couldn’t find that page. It may have moved, or it may still be on its way." cta={false}>
+  <section class="section">
+    <div class="narrow prose">
+      <p>The new website is being finished now, and a few pages are still being moved over. In the meantime you can:</p>
+      <ul>
+        <li><a href="/">Go to the homepage</a></li>
+        <li><a href="/properties-search-all/">Search available rentals</a></li>
+        <li><a href="/contact/">Contact us</a> or call <a href={tel(site.phones.main)}>{site.phones.main}</a></li>
+      </ul>
+    </div>
+  </section>
+</PageLayout>
